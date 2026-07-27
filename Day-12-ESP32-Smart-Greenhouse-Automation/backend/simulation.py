@@ -8,12 +8,13 @@ Simulation Provider
 """
 
 from datetime import datetime
+
 from models import SensorData
 
 
 class SimulationProvider:
     """
-    Cycles through realistic weather conditions.
+    Cycles through realistic greenhouse conditions.
     """
 
     def __init__(self):
@@ -22,25 +23,65 @@ class SimulationProvider:
 
         self.samples = [
 
-            (24.0, 55.0),
-            (25.5, 58.0),
-            (27.0, 62.0),
-            (29.5, 67.0),
+            {
+                "temperature": 24.0,
+                "humidity": 65.0,
+                "soil_moisture": 82.0,
+                "pump": False,
+                "fan": False,
+                "grow_light": False,
+                "alarm": False,
+                "status": "GOOD",
+                "description": "Optimal Greenhouse Conditions"
+            },
 
-            (31.5, 72.0),
-            (33.5, 76.0),
-            (36.0, 80.0),
-            (38.5, 84.0),
+            {
+                "temperature": 27.0,
+                "humidity": 58.0,
+                "soil_moisture": 34.0,
+                "pump": True,
+                "fan": False,
+                "grow_light": True,
+                "alarm": False,
+                "status": "MODERATE",
+                "description": "Soil Moisture Low"
+            },
 
-            (41.0, 87.0),
-            (43.0, 91.0),
-            (44.5, 94.0),
+            {
+                "temperature": 35.0,
+                "humidity": 48.0,
+                "soil_moisture": 42.0,
+                "pump": False,
+                "fan": True,
+                "grow_light": False,
+                "alarm": False,
+                "status": "MODERATE",
+                "description": "High Temperature Detected"
+            },
 
-            (40.0, 88.0),
-            (36.0, 80.0),
-            (32.0, 72.0),
-            (28.0, 65.0),
-            (25.0, 58.0)
+            {
+                "temperature": 41.0,
+                "humidity": 35.0,
+                "soil_moisture": 18.0,
+                "pump": True,
+                "fan": True,
+                "grow_light": True,
+                "alarm": True,
+                "status": "EXTREME",
+                "description": "Critical Greenhouse Conditions"
+            },
+
+            {
+                "temperature": 26.0,
+                "humidity": 72.0,
+                "soil_moisture": 65.0,
+                "pump": False,
+                "fan": False,
+                "grow_light": False,
+                "alarm": False,
+                "status": "GOOD",
+                "description": "Greenhouse Stable"
+            }
 
         ]
 
@@ -48,61 +89,37 @@ class SimulationProvider:
 
         reading = self.samples[self.index]
 
-        self.index = (self.index + 1) % len(self.samples)
+        self.index = (
+
+            self.index + 1
+
+        ) % len(self.samples)
 
         return reading
 
-    def _calculate_status(self, temperature, humidity):
-
-        if temperature < 30 and humidity < 70:
-
-            return (
-
-                "GOOD",
-
-                "Pleasant Conditions"
-
-            )
-
-        if temperature < 40 and humidity < 85:
-
-            return (
-
-                "MODERATE",
-
-                "Conditions Changing"
-
-            )
-
-        return (
-
-            "EXTREME",
-
-            "Dangerous Conditions"
-
-        )
-
     def get_sensor_data(self):
 
-        temperature, humidity = self._next_reading()
-
-        status, description = self._calculate_status(
-
-            temperature,
-
-            humidity
-
-        )
+        data = self._next_reading()
 
         return SensorData(
 
-            temperature=temperature,
+            temperature=data["temperature"],
 
-            humidity=humidity,
+            humidity=data["humidity"],
 
-            status=status,
+            soil_moisture=data["soil_moisture"],
 
-            description=description,
+            pump=data["pump"],
+
+            fan=data["fan"],
+
+            grow_light=data["grow_light"],
+
+            alarm=data["alarm"],
+
+            status=data["status"],
+
+            description=data["description"],
 
             ip="Simulation",
 
