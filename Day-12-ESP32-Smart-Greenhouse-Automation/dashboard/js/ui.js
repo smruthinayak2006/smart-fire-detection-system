@@ -45,6 +45,8 @@ export function updateDashboard(sensorData) {
 
     updateHumidity(sensorData);
 
+    updateSoilMoisture(sensorData);
+
     updateStatus(sensorData);
 
     updateConnection(sensorData);
@@ -132,6 +134,33 @@ function updateHumidity(sensorData) {
         " %"
 
     );
+
+}
+
+/*
+============================================================
+Soil Moisture
+============================================================
+*/
+
+function updateSoilMoisture(sensorData) {
+
+    if (!DOM.soilMoisture) {
+
+        return;
+
+    }
+
+    if (!sensorData.hasSoilMoisture()) {
+
+        DOM.soilMoisture.textContent = "-- %";
+
+        return;
+
+    }
+
+    DOM.soilMoisture.textContent =
+        `${Math.round(sensorData.soilMoisture)} %`;
 
 }
 
@@ -311,6 +340,8 @@ export function setOfflineState() {
 
     DOM.humidity.textContent = "-- %";
 
+    DOM.soilMoisture.textContent = "-- %";
+    
     DOM.currentHumidity.textContent = "-- %";
 
     DOM.wifiStatus.textContent = "Disconnected";

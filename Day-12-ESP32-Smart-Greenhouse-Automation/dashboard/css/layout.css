@@ -87,11 +87,11 @@ Layout v2
 
     display:grid;
 
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(2,1fr);
 
     gap:22px;
 
-    margin-bottom:18px;
+    margin-bottom:24px;
 
     align-items:stretch;
 
@@ -196,12 +196,6 @@ Layout v2
 ========================================================== */
 
 @media(max-width:1200px){
-
-    .sensor-grid{
-
-        grid-template-columns:repeat(2,1fr);
-
-    }
 
     .footer-grid{
 

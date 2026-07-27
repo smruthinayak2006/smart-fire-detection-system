@@ -13,7 +13,7 @@ export const DOM = {
        Header
     ====================================================== */
 
-   connectionBadge:
+    connectionBadge:
 
         document.getElementById("connectionBadge"),
 
@@ -44,6 +44,14 @@ export const DOM = {
     currentHumidity:
 
         document.getElementById("currentHumidity"),
+
+    /* ======================================================
+       Soil Moisture
+    ====================================================== */
+
+    soilMoisture:
+
+        document.getElementById("soilMoisture"),
 
     /* ======================================================
        Status

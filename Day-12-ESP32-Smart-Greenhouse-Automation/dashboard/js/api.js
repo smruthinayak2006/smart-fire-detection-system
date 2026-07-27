@@ -21,12 +21,17 @@ export async function fetchSensorData() {
     try {
 
         const response = await fetch(CONFIG.API_URL, {
+
             method: "GET",
+
             cache: "no-store"
+
         });
 
         if (!response.ok) {
+
             throw new Error(`HTTP ${response.status}`);
+
         }
 
         const data = await response.json();
@@ -36,6 +41,16 @@ export async function fetchSensorData() {
             temperature: data.temperature,
 
             humidity: data.humidity,
+
+            soil_moisture: data.soil_moisture,
+
+            pump: data.pump,
+
+            fan: data.fan,
+
+            grow_light: data.grow_light,
+
+            alarm: data.alarm,
 
             status: data.status,
 
@@ -81,7 +96,13 @@ export function startDataPolling(callback) {
 
     update();
 
-    return setInterval(update, CONFIG.REFRESH_INTERVAL);
+    return setInterval(
+
+        update,
+
+        CONFIG.REFRESH_INTERVAL
+
+    );
 
 }
 
